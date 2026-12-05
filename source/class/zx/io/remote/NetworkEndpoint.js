@@ -589,11 +589,10 @@ qx.Class.define("zx.io.remote.NetworkEndpoint", {
         if (value === null || value === undefined) {
           return value;
         }
-        if (qx.core.Environment.get("zx.io.remote.NetworkEndpoint.server")) {
-          const bson = require("bson");
-          if (value instanceof bson.Decimal128) {
-            return new BigNumber(value.toString());
-          }
+        // Checks `_bsontype` instead of `instanceof bson.Decimal128`, so that servers without MongoDB
+        // do not need the `bson` package, and so that it works whichever copy of bson `mongodb` loads
+        if (qx.core.Environment.get("zx.io.remote.NetworkEndpoint.server") && value._bsontype === "Decimal128") {
+          return new BigNumber(value.toString());
         }
         if (value instanceof qx.data.Array) {
           value = value.toArray();
