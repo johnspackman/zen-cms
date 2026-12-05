@@ -195,6 +195,6 @@ qx.Class.define("zx.server.work.scheduler.ScheduledTask", {
     /**
      * Maximum times a task can fail consecutively before it is not run
      */
-    MAX_FAIL_COUNT: 5
+    MAX_FAIL_COUNT: 100
   }
 });
